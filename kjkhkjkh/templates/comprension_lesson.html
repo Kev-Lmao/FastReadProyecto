@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+
+{% block title %}FastRead - Comprensión {{ lesson.id }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Lesson Info -->
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="page-title">{{ lesson.title }}</h1>
+            <p class="page-subtitle">{{ lesson.subtitle }}</p>
+        </div>
+    </div>
+
+    <!-- Reading Phase -->
+    <div id="reading-phase" class="reading-phase">
+        <div class="row">
+            <div class="col-12">
+                <!-- Timer Display -->
+                <div class="timer-container text-center mb-4">
+                    <div class="timer-display">
+                        <i class="fas fa-clock me-2"></i>
+                        <span id="timer">60</span> segundos
+                    </div>
+                    <div class="timer-bar-container">
+                        <div id="timer-bar" class="timer-bar"></div>
+                    </div>
+                </div>
+                
+                <!-- Reading Text -->
+                <div class="reading-text-container">
+                    <div id="reading-text" class="reading-text" style="display: none;">
+                        {{ lesson.text }}
+                    </div>
+                    <div class="text-center mt-4">
+                        <button id="start-reading-btn" class="btn custom-btn btn-lg">
+                            <i class="fas fa-play me-2"></i>Comenzar Lectura
+                        </button>
+                        <button id="skip-to-quiz-btn" class="btn btn-outline-light btn-lg ms-3" style="display: none;">
+                            <i class="fas fa-forward me-2"></i>Saltar a Preguntas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Phase (initially hidden) -->
+    <div id="quiz-phase" class="quiz-phase" style="display: none;">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="quiz-title text-center mb-4">
+                    <i class="fas fa-question-circle me-2"></i>Preguntas de Comprensión
+                </h3>
+                
+                <form id="quiz-form">
+                    {% for question in lesson.questions %}
+                    {% set i = loop.index0 %}
+                    <div class="question-container mb-4">
+                        <h5 class="question-text">{{ loop.index }}. {{ question.question }}</h5>
+                        {% for option in question.options %}
+                        {% set j = loop.index0 %}
+                        <div class="form-check question-option">
+                            <input class="form-check-input" type="radio" name="question_{{ i }}" value="{{ j }}" id="q{{ i }}_option{{ j }}">
+                            <label class="form-check-label" for="q{{ i }}_option{{ j }}">
+                                {{ ['A', 'B', 'C', 'D'][j] }}. {{ option }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn custom-btn btn-lg">
+                            <i class="fas fa-check me-2"></i>Enviar Respuestas
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Phase (initially hidden) -->
+    <div id="results-phase" class="results-phase" style="display: none;">
+        <div class="row">
+            <div class="col-12">
+                <div class="results-container">
+                    <h3 class="results-title text-center mb-4">
+                        <i class="fas fa-chart-bar me-2"></i>Resultados
+                    </h3>
+                    
+                    <div class="score-display text-center mb-4">
+                        <div class="score-circle">
+                            <span id="score-text">0/3</span>
+                            <div class="score-label">Respuestas Correctas</div>
+                        </div>
+                    </div>
+                    
+                    <div id="corrections-container" class="corrections-container">
+                        <!-- Corrections will be inserted here by JavaScript -->
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('lecciones') }}" class="btn btn-outline-light me-3">
+                            <i class="fas fa-arrow-left me-2"></i>Volver a Lecciones
+                        </a>
+                        <button id="retry-btn" class="btn custom-btn">
+                            <i class="fas fa-redo me-2"></i>Intentar de Nuevo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Lesson data passed from Flask
+const lessonData = {{ lesson_json | safe }};
+
+// Timer variables
+let timeLeft = 60;
+let timerInterval;
+let isReading = false;
+
+// Quiz variables
+let userAnswers = [];
+let score = 0;
+
+// DOM elements
+const readingPhase = document.getElementById('reading-phase');
+const quizPhase = document.getElementById('quiz-phase');
+const resultsPhase = document.getElementById('results-phase');
+const startBtn = document.getElementById('start-reading-btn');
+const skipBtn = document.getElementById('skip-to-quiz-btn');
+const timerDisplay = document.getElementById('timer');
+const timerBar = document.getElementById('timer-bar');
+const quizForm = document.getElementById('quiz-form');
+const retryBtn = document.getElementById('retry-btn');
+
+// Start reading function
+function startReading() {
+    isReading = true;
+    startBtn.style.display = 'none';
+    skipBtn.style.display = 'inline-block';
+    document.getElementById('reading-text').style.display = 'block';
+    startTimer();
+}
+
+// Timer function
+function startTimer() {
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = timeLeft;
+        
+        // Update timer bar
+        const progress = ((60 - timeLeft) / 60) * 100;
+        timerBar.style.width = progress + '%';
+        
+        // Change colors as time runs out
+        if (timeLeft <= 10) {
+            timerBar.style.backgroundColor = '#f44336';
+            timerDisplay.style.color = '#f44336';
+        } else if (timeLeft <= 30) {
+            timerBar.style.backgroundColor = '#ff9800';
+        }
+        
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            showQuiz();
+        }
+    }, 1000);
+}
+
+// Show quiz function
+function showQuiz() {
+    readingPhase.style.display = 'none';
+    quizPhase.style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+// Handle quiz submission
+quizForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Collect answers
+    userAnswers = [];
+    for (let i = 0; i < lessonData.questions.length; i++) {
+        const selectedOption = document.querySelector(`input[name="question_${i}"]:checked`);
+        if (selectedOption) {
+            userAnswers.push(parseInt(selectedOption.value));
+        } else {
+            userAnswers.push(-1); // No answer selected
+        }
+    }
+    
+    // Calculate score
+    score = 0;
+    for (let i = 0; i < lessonData.questions.length; i++) {
+        if (userAnswers[i] === lessonData.questions[i].correct_answer) {
+            score++;
+        }
+    }
+    
+    showResults();
+});
+
+// Show results function
+function showResults() {
+    quizPhase.style.display = 'none';
+    resultsPhase.style.display = 'block';
+    
+    // Update score display
+    document.getElementById('score-text').textContent = `${score}/${lessonData.questions.length}`;
+    
+    // Generate corrections
+    const correctionsContainer = document.getElementById('corrections-container');
+    correctionsContainer.innerHTML = '';
+    
+    for (let i = 0; i < lessonData.questions.length; i++) {
+        const question = lessonData.questions[i];
+        const userAnswer = userAnswers[i];
+        const correctAnswer = question.correct_answer;
+        const isCorrect = userAnswer === correctAnswer;
+        
+        const correctionDiv = document.createElement('div');
+        correctionDiv.className = `correction-item ${isCorrect ? 'correct' : 'incorrect'}`;
+        
+        correctionDiv.innerHTML = `
+            <div class="correction-header">
+                <h6 class="correction-question">
+                    <i class="fas ${isCorrect ? 'fa-check-circle text-success' : 'fa-times-circle text-danger'} me-2"></i>
+                    Pregunta ${i + 1}: ${question.question}
+                </h6>
+            </div>
+            <div class="correction-content">
+                ${userAnswer === -1 ? 
+                    '<p class="user-answer"><strong>Tu respuesta:</strong> No respondida</p>' :
+                    `<p class="user-answer"><strong>Tu respuesta:</strong> ${['A', 'B', 'C', 'D'][userAnswer]}. ${question.options[userAnswer]}</p>`
+                }
+                <p class="correct-answer"><strong>Respuesta correcta:</strong> ${['A', 'B', 'C', 'D'][correctAnswer]}. ${question.options[correctAnswer]}</p>
+                ${!isCorrect ? `<p class="explanation"><strong>Explicación:</strong> ${question.explanation}</p>` : ''}
+            </div>
+        `;
+        
+        correctionsContainer.appendChild(correctionDiv);
+    }
+    
+    window.scrollTo(0, 0);
+}
+
+// Retry function
+function retry() {
+    // Reset variables
+    timeLeft = 60;
+    isReading = false;
+    userAnswers = [];
+    score = 0;
+    
+    // Reset UI
+    timerDisplay.textContent = '60';
+    timerDisplay.style.color = '';
+    timerBar.style.width = '0%';
+    timerBar.style.backgroundColor = '';
+    startBtn.style.display = 'block';
+    skipBtn.style.display = 'none';
+    document.getElementById('reading-text').style.display = 'none';
+    
+    // Clear form
+    quizForm.reset();
+    
+    // Show reading phase
+    resultsPhase.style.display = 'none';
+    quizPhase.style.display = 'none';
+    readingPhase.style.display = 'block';
+    
+    window.scrollTo(0, 0);
+}
+
+// Event listeners
+startBtn.addEventListener('click', startReading);
+skipBtn.addEventListener('click', function() {
+    clearInterval(timerInterval);
+    showQuiz();
+});
+retryBtn.addEventListener('click', retry);
+</script>
+{% endblock %}

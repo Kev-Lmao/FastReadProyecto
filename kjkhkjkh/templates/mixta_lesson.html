@@ -1,0 +1,432 @@
+{% extends "base.html" %}
+
+{% block title %}FastRead - {{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="page-title">{{ lesson.title }}</h1>
+            <p class="page-subtitle">{{ lesson.subtitle }}</p>
+        </div>
+    </div>
+
+    <div id="text-container">
+    </div>
+
+    <div id="results-phase" class="results-phase" style="display: none;">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="results-title text-center mb-4">
+                    <i class="fas fa-trophy me-2"></i>¡Lección Completada!
+                </h3>
+                
+                <div class="score-display text-center mb-4">
+                    <div class="score-circle">
+                        <span id="final-score">0/0</span>
+                        <div class="score-label">Respuestas correctas</div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('lecciones') }}" class="btn btn-outline-light me-3">
+                        <i class="fas fa-arrow-left me-2"></i>Volver a Lecciones
+                    </a>
+                    <button id="retry-btn" class="btn custom-btn">
+                        <i class="fas fa-redo me-2"></i>Intentar de Nuevo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const lessonData = {{ lesson_json | safe }};
+
+let currentTextIndex = 0;
+let totalCorrectAnswers = 0;
+let totalQuestions = 0;
+let currentAnswers = {};
+
+function showText(index) {
+    const textData = lessonData.texts[index];
+    const container = document.getElementById('text-container');
+    
+    if (textData.type === 'speed') {
+        showSpeedReading(textData, index);
+    } else if (textData.type === 'comprehension') {
+        showComprehension(textData, index);
+    }
+}
+
+function showSpeedReading(textData, index) {
+    const container = document.getElementById('text-container');
+    const words = textData.text.trim().split(/\s+/);
+    const intervalMs = (60 / textData.wpm) * 1000;
+    
+    container.innerHTML = `
+        <div class="speed-reading-phase">
+            <div class="row">
+                <div class="col-12">
+                    <div class="speed-info-container text-center mb-4">
+                        <div class="speed-display">
+                            <i class="fas fa-tachometer-alt me-2"></i>
+                            <span>${textData.wpm}</span> palabras por minuto
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar-container">
+                                <div id="progress-bar" class="progress-bar"></div>
+                            </div>
+                            <div class="progress-text">
+                                Texto ${index + 1} de ${lessonData.texts.length}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="speed-reading-container">
+                        <div id="word-display" class="word-display"></div>
+                        <div class="text-center mt-4">
+                            <button id="start-btn" class="btn custom-btn btn-lg">
+                                <i class="fas fa-play me-2"></i>Comenzar Lectura
+                            </button>
+                            <button id="restart-btn" class="btn btn-outline-light btn-lg ms-3" style="display: none;">
+                                <i class="fas fa-redo me-2"></i>Reiniciar
+                            </button>
+                            <button id="skip-btn" class="btn btn-outline-light btn-lg ms-3" style="display: none;">
+                                <i class="fas fa-forward me-2"></i>Saltar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    let currentInterval = null;
+    
+    function startReading() {
+        document.getElementById('start-btn').style.display = 'none';
+        document.getElementById('restart-btn').style.display = 'inline-block';
+        document.getElementById('skip-btn').style.display = 'inline-block';
+        let wordIndex = 0;
+        
+        currentInterval = setInterval(() => {
+            if (wordIndex < words.length) {
+                document.getElementById('word-display').textContent = words[wordIndex];
+                const progress = ((wordIndex + 1) / words.length) * 100;
+                document.getElementById('progress-bar').style.width = progress + '%';
+                wordIndex++;
+            } else {
+                clearInterval(currentInterval);
+                setTimeout(() => {
+                    showSpeedSummary(textData, index);
+                }, 500);
+            }
+        }, intervalMs);
+    }
+    
+    document.getElementById('start-btn').addEventListener('click', startReading);
+    
+    document.getElementById('restart-btn').addEventListener('click', () => {
+        if (currentInterval) {
+            clearInterval(currentInterval);
+        }
+        document.getElementById('word-display').textContent = '';
+        document.getElementById('progress-bar').style.width = '0%';
+        document.getElementById('start-btn').style.display = 'inline-block';
+        document.getElementById('restart-btn').style.display = 'none';
+        document.getElementById('skip-btn').style.display = 'none';
+    });
+    
+    document.getElementById('skip-btn').addEventListener('click', () => {
+        if (currentInterval) {
+            clearInterval(currentInterval);
+        }
+        showSpeedSummary(textData, index);
+    });
+}
+
+function showSpeedSummary(textData, index) {
+    const container = document.getElementById('text-container');
+    
+    container.innerHTML = `
+        <div class="summary-phase">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="summary-title text-center mb-4">
+                        <i class="fas fa-edit me-2"></i>Resumen de lo que leíste
+                    </h3>
+                    
+                    <form id="summary-form-${index}">
+                        <div class="summary-container mb-4">
+                            <label for="user-summary-${index}" class="form-label">Escribe todo lo que puedas recordar del texto:</label>
+                            <textarea id="user-summary-${index}" class="form-control summary-textarea" rows="8" placeholder="Escribe aquí tu resumen..."></textarea>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn custom-btn btn-lg">
+                                <i class="fas fa-check me-2"></i>Continuar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById(`summary-form-${index}`).addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userSummary = document.getElementById(`user-summary-${index}`).value.trim();
+        
+        if (userSummary.length < 10) {
+            alert('Por favor, escribe un resumen más detallado (al menos 10 caracteres).');
+            return;
+        }
+        
+        const analysis = analyzeSummary(userSummary, textData.text);
+        showSpeedAnalysis(analysis, userSummary, textData, index);
+    });
+}
+
+function analyzeSummary(userText, originalText) {
+    const normalizeText = (text) => {
+        return text.toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, '')
+            .trim();
+    };
+    
+    const getWordStem = (word) => {
+        const normalized = normalizeText(word);
+        return normalized
+            .replace(/(cion|sion|dad|tad|mente|oso|osa|ador|adora|able|ible|ante|ente|ista)$/i, '')
+            .replace(/(es|os|as|an|ar|er|ir|en)$/i, '')
+            .replace(/(s)$/i, '');
+    };
+    
+    const words1 = normalizeText(originalText).split(/\s+/).filter(word => word.length > 2);
+    const words2 = normalizeText(userText).split(/\s+/).filter(word => word.length > 2);
+    
+    if (words2.length === 0) return { similarity: 0, userWordCount: 0, originalWordCount: words1.length };
+    
+    const stems1 = words1.map(w => getWordStem(w));
+    const stems2 = words2.map(w => getWordStem(w));
+    
+    let matchingWords = 0;
+    let partialMatches = 0;
+    
+    stems1.forEach((stem1, i) => {
+        const word1 = words1[i];
+        if (words2.includes(word1)) {
+            matchingWords += 1.0;
+        } else if (stems2.includes(stem1)) {
+            matchingWords += 0.9;
+        } else {
+            for (let word2 of words2) {
+                if (word1.length >= 4 && word2.length >= 4) {
+                    if (word1.includes(word2) || word2.includes(word1)) {
+                        partialMatches += 0.6;
+                        break;
+                    }
+                    const minLen = Math.min(word1.length, word2.length);
+                    const maxLen = Math.max(word1.length, word2.length);
+                    let commonChars = 0;
+                    for (let char of word1) {
+                        if (word2.includes(char)) commonChars++;
+                    }
+                    if (commonChars / maxLen > 0.7) {
+                        partialMatches += 0.5;
+                        break;
+                    }
+                }
+            }
+        }
+    });
+    
+    const totalMatches = matchingWords + partialMatches;
+    let baseScore = (totalMatches / words1.length) * 100;
+    
+    if (words2.length >= words1.length * 0.3) baseScore *= 1.3;
+    if (words2.length >= words1.length * 0.5) baseScore *= 1.2;
+    
+    return {
+        similarity: Math.min(100, Math.round(baseScore)),
+        userWordCount: words2.length,
+        originalWordCount: words1.length
+    };
+}
+
+function showSpeedAnalysis(analysis, userSummary, textData, index) {
+    const container = document.getElementById('text-container');
+    
+    container.innerHTML = `
+        <div class="results-phase">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="results-title text-center mb-4">
+                        <i class="fas fa-chart-line me-2"></i>Análisis de tu resumen
+                    </h3>
+                    
+                    <div class="correlation-display text-center mb-4">
+                        <div class="correlation-circle" id="correlation-circle-${index}">
+                            <span>${analysis.similarity}%</span>
+                            <div class="correlation-label">Correlación con el texto</div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-section mb-4">
+                        <h4 class="analysis-title text-center">
+                            <i class="fas fa-search me-2"></i>Detalles del análisis
+                        </h4>
+                        <div class="analysis-content">
+                            <div class="analysis-item">
+                                <p><strong>Palabras en tu resumen:</strong> ${analysis.userWordCount}</p>
+                                <p><strong>Palabras en el texto original:</strong> ${analysis.originalWordCount}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button id="continue-btn-${index}" class="btn custom-btn btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>Continuar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    const correlationCircle = document.getElementById(`correlation-circle-${index}`);
+    if (analysis.similarity >= 70) {
+        correlationCircle.style.background = 'linear-gradient(145deg, #4caf50, #66bb6a)';
+    } else if (analysis.similarity >= 40) {
+        correlationCircle.style.background = 'linear-gradient(145deg, #ff9800, #ffb74d)';
+    } else {
+        correlationCircle.style.background = 'linear-gradient(145deg, #f44336, #ef5350)';
+    }
+    
+    document.getElementById(`continue-btn-${index}`).addEventListener('click', () => {
+        currentTextIndex++;
+        showText(currentTextIndex);
+    });
+}
+
+function showComprehension(textData, index) {
+    const container = document.getElementById('text-container');
+    totalQuestions += textData.questions.length;
+    
+    container.innerHTML = `
+        <div class="reading-phase">
+            <div class="row">
+                <div class="col-12">
+                    <div class="reading-text-container">
+                        <h4 class="text-center mb-4" style="color: var(--light-blue);">
+                            <i class="fas fa-book-open me-2"></i>Texto ${index + 1} de ${lessonData.texts.length}
+                        </h4>
+                        <div class="reading-text">${textData.text}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quiz-phase mt-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="quiz-title text-center mb-4">
+                        <i class="fas fa-question-circle me-2"></i>Responde las siguientes preguntas
+                    </h3>
+                    
+                    <form id="quiz-form-${index}">
+                        <div id="questions-${index}"></div>
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn custom-btn btn-lg">
+                                <i class="fas fa-check me-2"></i>${index < lessonData.texts.length - 1 ? 'Continuar' : 'Finalizar'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    const questionsContainer = document.getElementById(`questions-${index}`);
+    textData.questions.forEach((question, qIndex) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'question-container mb-4';
+        questionDiv.innerHTML = `
+            <h5 class="question-text">${qIndex + 1}. ${question.question}</h5>
+            ${question.options.map((option, optIndex) => `
+                <div class="question-option">
+                    <input type="radio" class="form-check-input" 
+                           id="q${index}_${qIndex}_o${optIndex}" 
+                           name="question_${index}_${qIndex}" 
+                           value="${optIndex}">
+                    <label class="form-check-label" for="q${index}_${qIndex}_o${optIndex}">
+                        ${option}
+                    </label>
+                </div>
+            `).join('')}
+        `;
+        questionsContainer.appendChild(questionDiv);
+    });
+    
+    document.getElementById(`quiz-form-${index}`).addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        let correct = 0;
+        textData.questions.forEach((question, qIndex) => {
+            const selected = document.querySelector(`input[name="question_${index}_${qIndex}"]:checked`);
+            const userAnswer = selected ? parseInt(selected.value) : -1;
+            if (userAnswer === question.correct_answer) {
+                correct++;
+                totalCorrectAnswers++;
+            }
+        });
+        
+        currentTextIndex++;
+        if (currentTextIndex < lessonData.texts.length) {
+            showText(currentTextIndex);
+        } else {
+            showFinalResults();
+        }
+    });
+}
+
+function showFinalResults() {
+    document.getElementById('text-container').style.display = 'none';
+    document.getElementById('results-phase').style.display = 'block';
+    document.getElementById('final-score').textContent = `${totalCorrectAnswers}/${totalQuestions}`;
+    
+    const scoreCircle = document.querySelector('.score-circle');
+    const percentage = (totalCorrectAnswers / totalQuestions) * 100;
+    if (percentage >= 70) {
+        scoreCircle.style.background = 'linear-gradient(145deg, #4caf50, #66bb6a)';
+    } else if (percentage >= 40) {
+        scoreCircle.style.background = 'linear-gradient(145deg, #ff9800, #ffb74d)';
+    } else {
+        scoreCircle.style.background = 'linear-gradient(145deg, #f44336, #ef5350)';
+    }
+    
+    window.scrollTo(0, 0);
+}
+
+function retryLesson() {
+    currentTextIndex = 0;
+    totalCorrectAnswers = 0;
+    totalQuestions = 0;
+    currentAnswers = {};
+    
+    document.getElementById('text-container').style.display = 'block';
+    document.getElementById('results-phase').style.display = 'none';
+    
+    showText(0);
+    window.scrollTo(0, 0);
+}
+
+document.getElementById('retry-btn').addEventListener('click', retryLesson);
+
+showText(0);
+</script>
+{% endblock %}

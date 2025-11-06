@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}FastRead - Bibliografías{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header text-center mb-5">
+                <h1 class="page-title">
+                    <i class="fas fa-book me-3"></i>Bibliografías
+                </h1>
+                <p class="page-subtitle">Recursos recomendados para mejorar tu lectura</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-light">
+                <i class="fas fa-home me-2"></i>Volver al Inicio
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

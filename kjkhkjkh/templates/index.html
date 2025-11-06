@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}FastRead - Inicio{% endblock %}
+
+{% block content %}
+<div class="container-fluid main-container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-6 text-center">
+            <!-- Main title -->
+            <h1 class="main-title mb-5">
+                <i class="fas fa-bolt me-3"></i>FastRead
+            </h1>
+            
+            <!-- Navigation buttons -->
+            <div class="button-container">
+                <a href="{{ url_for('lecciones') }}" class="btn custom-btn btn-lg mb-4 w-100">
+                    <i class="fas fa-graduation-cap me-2"></i>Lecciones
+                </a>
+                
+                <a href="{{ url_for('bibliografias') }}" class="btn custom-btn btn-lg w-100">
+                    <i class="fas fa-book me-2"></i>Bibliografías
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

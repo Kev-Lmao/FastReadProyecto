@@ -1,0 +1,578 @@
+{% extends "base.html" %}
+
+{% block title %}FastRead - Lecciones{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header text-center mb-5">
+                <h1 class="page-title">
+                    <i class="fas fa-graduation-cap me-3"></i>Lecciones
+                </h1>
+                <p class="page-subtitle">Mejora tu velocidad de lectura con nuestros ejercicios</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section 1: Comprensión de Lectura -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="section-header mb-4">
+                <h2 class="section-title">
+                    <i class="fas fa-book-open me-3"></i>Comprensión de Lectura
+                </h2>
+                <p class="section-subtitle">Lee textos durante 60 segundos y responde preguntas de comprensión</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 1
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Básico</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre ciencia básica con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=1) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 2
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Básico</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre historia con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=2) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 3
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Intermedio</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre tecnología con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=3) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 4
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Intermedio</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre naturaleza con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=4) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 5
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Intermedio-Avanzado</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre economía con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=5) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 6
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Avanzado</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre física cuántica con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=6) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 7
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Avanzado</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre neurociencia con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=7) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 8
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Avanzado</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre filosofía con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=8) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 9
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Muy Avanzado</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre astrofísica con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=9) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-clock me-2"></i>Comprensión 10
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Nivel Experto</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre genética molecular con preguntas de comprensión.
+                    </p>
+                    <a href="{{ url_for('comprension_lesson', lesson_id=10) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section 2: Velocidad de Lectura -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="section-header mb-4">
+                <h2 class="section-title">
+                    <i class="fas fa-tachometer-alt me-3"></i>Velocidad de Lectura
+                </h2>
+                <p class="section-subtitle">Lee textos a velocidad controlada y evalúa tu comprensión</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 1
+                    </h5>
+                    <h6 class="lesson-card-subtitle">100 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre animales a velocidad lenta.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=1) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 2
+                    </h5>
+                    <h6 class="lesson-card-subtitle">120 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre deportes a velocidad moderada.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=2) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 3
+                    </h5>
+                    <h6 class="lesson-card-subtitle">150 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre viajes a velocidad media.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=3) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 4
+                    </h5>
+                    <h6 class="lesson-card-subtitle">180 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre cocina a velocidad media-alta.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=4) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 5
+                    </h5>
+                    <h6 class="lesson-card-subtitle">200 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre música a velocidad alta.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=5) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 6
+                    </h5>
+                    <h6 class="lesson-card-subtitle">230 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre tecnología a velocidad alta.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=6) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 7
+                    </h5>
+                    <h6 class="lesson-card-subtitle">260 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre arte a velocidad muy alta.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=7) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 8
+                    </h5>
+                    <h6 class="lesson-card-subtitle">300 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre historia a velocidad muy alta.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=8) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 9
+                    </h5>
+                    <h6 class="lesson-card-subtitle">350 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre ciencia a velocidad extrema.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=9) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-tachometer-alt me-2"></i>Velocidad 10
+                    </h5>
+                    <h6 class="lesson-card-subtitle">400 palabras/min</h6>
+                    <p class="lesson-card-text">
+                        Texto sobre filosofía a velocidad máxima.
+                    </p>
+                    <a href="{{ url_for('velocidad_lesson', lesson_id=10) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section 3: Lecciones Mixtas -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="section-header mb-4">
+                <h2 class="section-title">
+                    <i class="fas fa-layer-group me-3"></i>Lecciones Mixtas
+                </h2>
+                <p class="section-subtitle">Combina velocidad de lectura con comprensión para un entrenamiento completo</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 1
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Exploración Espacial</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=1) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 2
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Energías Renovables</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=2) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 3
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Neurociencia del Aprendizaje</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=3) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 4
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Cambio Climático</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=4) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 5
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Tecnología 5G</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=5) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 6
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Medicina Genómica</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=6) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 7
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Blockchain y Criptomonedas</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=7) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 8
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Psicología Cognitiva</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=8) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 9
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Robótica Avanzada</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=9) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="lesson-card">
+                <div class="lesson-card-body">
+                    <h5 class="lesson-card-title">
+                        <i class="fas fa-layer-group me-2"></i>Lección Mixta 10
+                    </h5>
+                    <h6 class="lesson-card-subtitle">Ética de la IA</h6>
+                    <p class="lesson-card-text">
+                        Entrenamiento completo mezclando velocidad y comprensión.
+                    </p>
+                    <a href="{{ url_for('mixta_lesson', lesson_id=10) }}" class="btn custom-btn">
+                        <i class="fas fa-arrow-right me-2"></i>Comenzar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-light">
+                <i class="fas fa-home me-2"></i>Volver al Inicio
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
